@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const lines = md.replace(/\r\n/g, "\n").split("\n");
     const html = [];
     let inMathBlock = false;
+    let inSvgBlock = false;
     let paragraph = [];
 
     function flushParagraph() {
@@ -35,6 +36,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (inMathBlock) {
         html.push(rawLine);
+        continue;
+      }
+
+      if (line.startsWith("<svg")) {
+        flushParagraph();
+        inSvgBlock = true;
+        html.push(rawLine);
+        if (line.includes("</svg>")) {
+          inSvgBlock = false;
+        }
+        continue;
+      }
+
+      if (inSvgBlock) {
+        html.push(rawLine);
+        if (line.includes("</svg>")) {
+          inSvgBlock = false;
+        }
+        continue;
+      }
+
+      if (line === "</div>") {
+        flushParagraph();
+        html.push(line);
         continue;
       }
 
