@@ -1,0 +1,74 @@
+name: Update docs.json
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**/*.md"
+      - "docs/*.md"
+      - ".github/workflows/update-docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate docs.json
+        run: |
+          python3 - << 'PYEOF'
+          import json
+          from pathlib import Path
+
+          docs_dir = Path("docs")
+          items = []
+
+          if docs_dir.exists():
+              for md_path in sorted(docs_dir.rglob("*.md")):
+                  rel_path = md_path.as_posix()
+                  rel_to_docs = md_path.relative_to(docs_dir)
+                  category = rel_to_docs.parent.as_posix() if rel_to_docs.parent.as_posix() != "." else ""
+                  doc_id = md_path.stem
+                  title = doc_id
+
+                  try:
+                      for line in md_path.read_text(encoding="utf-8").splitlines():
+                          s = line.strip()
+                          if s.startswith("# "):
+                              heading = s[2:].strip()
+                              if heading and heading != "問題":
+                                  title = f"{doc_id} {heading}"
+                              break
+                  except Exception:
+                      pass
+
+                  items.append({
+                      "id": doc_id,
+                      "title": title,
+                      "category": category,
+                      "file": rel_path
+                  })
+
+          Path("docs.json").write_text(
+              json.dumps(items, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          PYEOF
+
+      - name: Commit and push docs.json if changed
+        run: |
+          if [ -n "$(git status --porcelain docs.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs.json
+            git commit -m "chore: auto-update docs.json"
+            git push
+          else
+            echo "docs.json has no changes."
+          fi
