@@ -16,12 +16,16 @@ document.addEventListener("DOMContentLoaded", function () {
       .replace(/（/g, "(").replace(/）/g, ")")
       .replace(/－/g, "-").replace(/＋/g, "+")
       .replace(/×/g, "*").replace(/÷/g, "/")
-      .replace(/\^/g, "**");
+            .replace(/\s+/g, "");
     // 数字と x の間、)( の間などの暗黙の乗算を補う
     s = s.replace(/(\d)(x)/gi, "$1*$2")
-         .replace(/(\d)(\()/g, "$1*$2") .replace(/(\))(x)/gi, "$1*$2")
+         .replace(/(\d)(\()/g, "$1*$2")
+         .replace(/(\))(x)/gi, "$1*$2")
          .replace(/(\))(\()/g, "$1*$2")
          .replace(/(x)(\()/gi, "$1*$2");
+    // x^n や (expr)^n を Math.pow(..., n) に変換（-x**3 の SyntaxError 回避）
+    s = s.replace(/([a-zA-Z0-9_.]+|\([^()]+\))\^([+-]?[0-9.]+)/g, "Math.pow($1,$2)");
+    s = s.replace(/\^/g, "**");
     return new Function("x", "return (" + s + ");");
   }
 
