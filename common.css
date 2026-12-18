@@ -72,16 +72,16 @@ body {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 10mm;
+    margin: 0;
   }
   body {
     background: none;
     padding: 0;
   }
   .page {
-    width: auto;
-    min-height: 277mm;
-    padding: 0;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 10mm;
     margin: 0;
     box-shadow: none;
   }
