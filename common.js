@@ -94,11 +94,39 @@ document.addEventListener("DOMContentLoaded", function () {
     })
     .then(function (docs) {
       select.innerHTML = "";
+
+      const rootDocs = [];
+      const grouped = new Map();
+
       docs.forEach(function (doc) {
+        const cat = (doc.category || "").trim();
+        if (!cat) {
+          rootDocs.push(doc);
+        } else {
+          if (!grouped.has(cat)) {
+            grouped.set(cat, []);
+          }
+          grouped.get(cat).push(doc);
+        }
+      });
+
+      rootDocs.forEach(function (doc) {
         const opt = document.createElement("option");
         opt.value = doc.file;
         opt.textContent = doc.title;
         select.appendChild(opt);
+      });
+
+      grouped.forEach(function (items, cat) {
+        const group = document.createElement("optgroup");
+        group.label = cat;
+        items.forEach(function (doc) {
+          const opt = document.createElement("option");
+          opt.value = doc.file;
+          opt.textContent = doc.title;
+          group.appendChild(opt);
+        });
+        select.appendChild(group);
       });
 
       select.addEventListener("change", function () {
@@ -106,7 +134,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       if (docs.length > 0) {
-        loadDoc(docs[0].file);
+        loadDoc(select.value || docs[0].file);
       }
     })
     .catch(function (err) {
