@@ -3,57 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web_KaTeX 動作確認</title>
+  <title>Web_KaTeX</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
   <link rel="stylesheet" href="common.css">
 </head>
 <body>
   <div class="no-print controls">
+    <select id="doc-select" aria-label="文書を選択"></select>
     <button id="print-btn" class="print-btn">A4印刷 / PDF保存</button>
   </div>
 
-  <div class="page">
-    <h1 class="doc-title">Web_KaTeX 動作確認プリント</h1>
-
-    <div class="problem">
-      <strong>1. 数式の表示テスト</strong><br>
-      次の方程式を解きなさい： $x^2 - 5x + 6 = 0$
-      $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
-    </div>
-
-    <div class="two-col">
-      <div class="problem">
-        <strong>2. 2列表示（左）</strong><br>
-        $\int_0^1 x^2 \, dx = \frac{1}{3}$
-      </div>
-      <div class="problem">
-        <strong>3. 2列表示（右）</strong><br>
-        $\sum_{k=1}^{n} k = \frac{1}{2}n(n+1)$
-      </div>
-    </div>
-
-    <div class="vfill"></div>
-
-    <div class="footer-note">
-      ※ここは <code>.vfill</code>（<code>flex-grow: 1</code>）によってページ下部に配置されています。
-    </div>
-  </div>
-
-  <div class="page-break"></div>
-
-  <div class="page">
-    <h2 class="section-title">2ページ目（\newpage 相当）</h2>
-    <div class="problem">
-      <strong>4. SVG図形の表示テスト</strong><br>
-      <svg width="220" height="120" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="30,100 190,100 90,20" fill="none" stroke="#111" stroke-width="2" />
-        <text x="18" y="108" font-size="14">A</text>
-        <text x="195" y="108" font-size="14">B</text>
-        <text x="85" y="15" font-size="14">C</text>
-      </svg>
-    </div>
-  </div>
+  <div id="content" class="page">読み込み中...</div>
 
   <script src="vendor/katex/katex.min.js"></script>
   <script src="vendor/katex/auto-render.min.js"></script>
