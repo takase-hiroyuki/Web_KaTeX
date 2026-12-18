@@ -23,7 +23,7 @@ body {
   background: #fff;
   width: 210mm;
   min-height: 297mm;
-  padding: 15mm;
+  padding: 10mm;
   margin: 0 auto 20px auto;
   box-sizing: border-box;
   display: flex;
@@ -72,7 +72,7 @@ body {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 15mm;
+    margin: 10mm;
   }
   body {
     background: none;
@@ -80,7 +80,7 @@ body {
   }
   .page {
     width: auto;
-    min-height: 267mm;
+    min-height: 277mm;
     padding: 0;
     margin: 0;
     box-shadow: none;
