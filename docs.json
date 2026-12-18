@@ -1,17 +1,5 @@
 [
   {
-    "id": "p137a_R05",
-    "title": "p137a_R05",
-    "category": "",
-    "file": "docs/p137a_R05.md"
-  },
-  {
-    "id": "p137c_R06",
-    "title": "p137c_R06",
-    "category": "",
-    "file": "docs/p137c_R06.md"
-  },
-  {
     "id": "p138b_R07",
     "title": "p138b_R07",
     "category": "",
@@ -34,5 +22,17 @@
     "title": "p140e_R10",
     "category": "",
     "file": "docs/p140e_R10.md"
+  },
+  {
+    "id": "p137a_R05",
+    "title": "p137a_R05",
+    "category": "整数の性質",
+    "file": "docs/整数の性質/p137a_R05.md"
+  },
+  {
+    "id": "p137c_R06",
+    "title": "p137c_R06",
+    "category": "整数の性質",
+    "file": "docs/整数の性質/p137c_R06.md"
   }
 ]
