@@ -6,81 +6,15 @@
   <title>Web_KaTeX 動作確認</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
-  <style>
-    body {
-      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-      font-size: 14pt;
-      line-height: 1.6;
-      margin: 0;
-      padding: 20px;
-      color: #111;
-      background-color: #f5f5f5;
-    }
-
-    .page {
-      background: #fff;
-      width: 210mm;
-      min-height: 297mm;
-      padding: 15mm;
-      margin: 0 auto 20px auto;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    }
-
-    .problem {
-      margin-bottom: 12px;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
-    .vfill {
-      flex-grow: 1;
-    }
-
-    .page-break {
-      break-before: page;
-      page-break-before: always;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10mm;
-    }
-
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 15mm;
-      }
-      body {
-        background: none;
-        padding: 0;
-      }
-      .page {
-        width: auto;
-        min-height: 267mm;
-        padding: 0;
-        margin: 0;
-        box-shadow: none;
-      }
-      .no-print {
-        display: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="common.css">
 </head>
 <body>
-  <div class="no-print" style="text-align: center; margin-bottom: 16px;">
-    <button onclick="window.print()" style="font-size: 14pt; padding: 8px 16px; cursor: pointer;">
-      A4印刷 / PDF保存
-    </button>
+  <div class="no-print controls">
+    <button id="print-btn" class="print-btn">A4印刷 / PDF保存</button>
   </div>
 
   <div class="page">
-    <h1 style="font-size: 18pt; margin-top: 0;">Web_KaTeX 動作確認プリント</h1>
+    <h1 class="doc-title">Web_KaTeX 動作確認プリント</h1>
 
     <div class="problem">
       <strong>1. 数式の表示テスト</strong><br>
@@ -101,7 +35,7 @@
 
     <div class="vfill"></div>
 
-    <div style="font-size: 11pt; color: #555; border-top: 1px solid #ccc; padding-top: 6px;">
+    <div class="footer-note">
       ※ここは <code>.vfill</code>（<code>flex-grow: 1</code>）によってページ下部に配置されています。
     </div>
   </div>
@@ -109,7 +43,7 @@
   <div class="page-break"></div>
 
   <div class="page">
-    <h2 style="font-size: 16pt; margin-top: 0;">2ページ目（\newpage 相当）</h2>
+    <h2 class="section-title">2ページ目（\newpage 相当）</h2>
     <div class="problem">
       <strong>4. SVG図形の表示テスト</strong><br>
       <svg width="220" height="120" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
@@ -123,15 +57,6 @@
 
   <script src="vendor/katex/katex.min.js"></script>
   <script src="vendor/katex/auto-render.min.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      renderMathInElement(document.body, {
-        delimiters: [
-          { left: "$$", right: "$$", display: true },
-          { left: "$", right: "$", display: false }
-        ]
-      });
-    });
-  </script>
+  <script src="common.js"></script>
 </body>
 </html>
