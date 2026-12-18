@@ -129,12 +129,55 @@ document.addEventListener("DOMContentLoaded", function () {
         select.appendChild(group);
       });
 
+      function getHashKey(doc) {
+        const str = doc.file;
+        let h1 = 0xdeadbeef ^ str.length;
+        let h2 = 0x41c6ce57 ^ str.length;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        return (h1 >>> 0).toString(16).padStart(8, "0");
+      }
+
+      function findDocByHash() {
+        const hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+        if (!hash) return null;
+        return docs.find(function (d) {
+          return getHashKey(d) === hash;
+        }) || null;
+      }
+
+      function updateHash(file) {
+        const matched = docs.find(function (d) {
+          return d.file === file;
+        });
+        const key = matched ? getHashKey(matched) : file;
+        if (decodeURIComponent(window.location.hash.replace(/^#/, "")) !== key) {
+          history.replaceState(null, "", "#" + encodeURIComponent(key));
+        }
+      }
+
       select.addEventListener("change", function () {
+        updateHash(select.value);
         loadDoc(select.value);
       });
 
+      window.addEventListener("hashchange", function () {
+        const matched = findDocByHash();
+        if (matched && select.value !== matched.file) {
+          select.value = matched.file;
+          loadDoc(matched.file);
+        }
+      });
+
       if (docs.length > 0) {
-        loadDoc(select.value || docs[0].file);
+        const initial = findDocByHash() || docs[0];
+        select.value = initial.file;
+        updateHash(initial.file);
+        loadDoc(initial.file);
       }
     })
     .catch(function (err) {
