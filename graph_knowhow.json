@@ -1,0 +1,81 @@
+{
+  "project": "Web_KaTeX",
+  "repo": "https://github.com/takase-hiroyuki/Web_KaTeX",
+  "target_doc": "docs/微分積分/217c_R19y.md",
+  "target_url": "https://takase-hiroyuki.github.io/Web_KaTeX/#b657119d",
+  "architecture": {
+    "renderer": "common.js の独自関数 renderSimpleMarkdown(md)",
+    "math_engine": "KaTeX (renderMathInElement)",
+    "graph_engine": "common.js 内の renderGraphBlock(lines) + compileMathExpr(expr)",
+    "output_format": "インライン SVG (<path>, <circle>, <line>, <polygon>, <text>)"
+  },
+  "graph_block_syntax": {
+    "fence": "```graph ... ```",
+    "keys": {
+      "fn": "関数式（複数行指定で同時描画可。f, y1, y2 もエイリアス対応）",
+      "x": "x軸の描画範囲 (min, max)",
+      "y": "y軸の描画範囲 (min, max)",
+      "size": "SVGサイズ (width, height)。未指定時は 320, 220",
+      "grid": "グリッド線表示 (true/false)。未指定時は true",
+      "dots": "強調する点 (x, y), (x, y), ...（dot も可）"
+    },
+    "example": [
+      "```graph",
+      "fn: -x^3 + 3*x^2 - 4",
+      "x: -1.5, 3.0",
+      "y: -5, 2",
+      "size: 280, 170",
+      "dots: (-1, 0), (0, -4), (2, 0)",
+      "```"
+    ]
+  },
+  "supported_functions": [
+    "比例 y = ax",
+    "反比例 y = a / x (漸近線・不連続点を clipPath と y 差分判定で分離)",
+    "1次関数 y = ax + b",
+    "2乗に比例する関数 y = ax^2 および一般の2次関数",
+    "3次関数",
+    "4次関数"
+  ],
+  "issues_and_fixes": [
+    {
+      "issue": "インライン SVG が描画されない",
+      "cause": "renderSimpleMarkdown が <div 以外の行をすべて <p> で囲み、行末に <br> を挿入していた（common.js 19-54行目）",
+      "fix": "inMathBlock と同様に inSvgBlock フラグを追加し、<svg 〜 </svg> 間は <p>/<br> を挿入しないよう修正"
+    },
+    {
+      "issue": "グラフが折れ線（polyline）でギザギザになる",
+      "cause": "Markdown 内の手書き <polyline> の頂点数が粗かった",
+      "fix": "```graph ブロックから 400 分割の細かい <path> を自動生成する方式へ移行 (commit: 5c5e7ac, 7c935c2)"
+    },
+    {
+      "issue": "グリッド・座標軸・点は出るが曲線（path）が描画されない",
+      "cause": "compileMathExpr で ^ を ** に変換した際、-x**3 が JavaScript の SyntaxError になり catch で握りつぶされていた",
+      "fix": "べき乗を Math.pow(base, exp) に変換してから残りを ** に変換するよう修正 (commit: 05bdea7)"
+    },
+    {
+      "issue": "Python re.sub で bad escape \\s エラー",
+      "cause": "置換文字列内の \\s が正規表現テンプレートとして解釈された",
+      "fix": "re.sub の第2引数に lambda _: new を渡してエスケープ解釈を回避"
+    },
+    {
+      "issue": "git commit -m の中で入力待ち (>) になる",
+      "cause": "ダブルクォーテーション内のバッククォート (`) がシェルのコマンド置換として解釈された",
+      "fix": "コミットメッセージにバッククォートを含めない"
+    },
+    {
+      "issue": "問題文の (3), (4) の前にマイナス記号のような - が表示される",
+      "cause": "renderSimpleMarkdown に箇条書き（- ）の変換処理がなく、Markdown のハイフンがそのまま出力された",
+      "fix": "Markdown 側の '- (3)' / '- (4)' から先頭の '- ' を削除する"
+    }
+  ],
+  "deploy_verification": {
+    "list_runs": "gh run list --limit 3",
+    "watch_run": "gh run watch <ID>",
+    "recent_commits": [
+      "5c5e7ac: feat: add graph auto-plotting SVG helper to common.js",
+      "7c935c2: refactor: use graph blocks in 217c_R19y.md",
+      "05bdea7: fix: convert ^ to Math.pow in compileMathExpr to avoid unary minus SyntaxError"
+    ]
+  }
+}
