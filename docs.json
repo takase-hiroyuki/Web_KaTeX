@@ -1,8 +1,38 @@
 [
-  { "id": "p137a_R05", "title": "p137a_R05 素因数分解", "file": "docs/p137a_R05.md" },
-  { "id": "p137c_R06", "title": "p137c_R06 根号が自然数になる条件", "file": "docs/p137c_R06.md" },
-  { "id": "p138b_R07", "title": "p138b_R07 正の約数をすべて求める", "file": "docs/p138b_R07.md" },
-  { "id": "p138e_R08", "title": "p138e_R08 正の約数の個数", "file": "docs/p138e_R08.md" },
-  { "id": "p140c_R09", "title": "p140c_R09 最大公約数と最小公倍数", "file": "docs/p140c_R09.md" },
-  { "id": "p140e_R10", "title": "p140e_R10 最小公倍数から自然数を求める", "file": "docs/p140e_R10.md" }
+  {
+    "id": "p137a_R05",
+    "title": "p137a_R05",
+    "category": "",
+    "file": "docs/p137a_R05.md"
+  },
+  {
+    "id": "p137c_R06",
+    "title": "p137c_R06",
+    "category": "",
+    "file": "docs/p137c_R06.md"
+  },
+  {
+    "id": "p138b_R07",
+    "title": "p138b_R07",
+    "category": "",
+    "file": "docs/p138b_R07.md"
+  },
+  {
+    "id": "p138e_R08",
+    "title": "p138e_R08",
+    "category": "",
+    "file": "docs/p138e_R08.md"
+  },
+  {
+    "id": "p140c_R09",
+    "title": "p140c_R09",
+    "category": "",
+    "file": "docs/p140c_R09.md"
+  },
+  {
+    "id": "p140e_R10",
+    "title": "p140e_R10",
+    "category": "",
+    "file": "docs/p140e_R10.md"
+  }
 ]
