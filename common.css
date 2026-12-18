@@ -69,6 +69,25 @@ body {
   padding-top: 6px;
 }
 
+@media screen {
+  .page-break {
+    border-top: 2px dashed #bbb;
+    margin: 24px 0; /* 点線の上下の余白（例：24px 0） */
+    position: relative;
+  }
+  .page-break::before {
+    content: "改ページ";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 0 8px;
+    font-size: 10pt;
+    color: #888;
+  }
+}
+
 @media print {
   @page {
     size: A4 portrait;
