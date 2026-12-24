@@ -381,3 +381,39 @@ document.addEventListener("DOMContentLoaded", function () {
       content.textContent = "docs.json の読み込みに失敗しました: " + err.message;
     });
 });
+
+// Zoom controls
+(function () {
+  const page = document.getElementById("content");
+  const zoomInBtn = document.getElementById("zoom-in-btn");
+  const zoomOutBtn = document.getElementById("zoom-out-btn");
+  const fitWidthBtn = document.getElementById("fit-width-btn");
+  const zoomResetBtn = document.getElementById("zoom-reset-btn");
+  const zoomLabel = document.getElementById("zoom-label");
+
+  if (!page || !zoomInBtn || !zoomOutBtn || !fitWidthBtn || !zoomResetBtn || !zoomLabel) {
+    return;
+  }
+
+  let scale = 1.0;
+
+  function applyScale(newScale) {
+    scale = Math.min(3.0, Math.max(0.5, Math.round(newScale * 100) / 100));
+    page.style.zoom = String(scale);
+    zoomLabel.textContent = Math.round(scale * 100) + "%";
+  }
+
+  zoomInBtn.addEventListener("click", () => applyScale(scale + 0.1));
+  zoomOutBtn.addEventListener("click", () => applyScale(scale - 0.1));
+  zoomResetBtn.addEventListener("click", () => applyScale(1.0));
+  fitWidthBtn.addEventListener("click", () => {
+    const prevZoom = page.style.zoom;
+    page.style.zoom = "1";
+    const baseWidth = page.getBoundingClientRect().width;
+    page.style.zoom = prevZoom;
+    const availableWidth = Math.max(200, window.innerWidth - 40);
+    if (baseWidth > 0) {
+      applyScale(availableWidth / baseWidth);
+    }
+  });
+})();

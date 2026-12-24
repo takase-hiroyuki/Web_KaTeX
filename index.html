@@ -12,6 +12,13 @@
   <div class="no-print controls">
     <select id="doc-select" aria-label="文書を選択"></select>
     <button id="print-btn" class="print-btn">A4印刷 / PDF保存</button>
+    <span class="zoom-controls">
+      <button id="zoom-out-btn" class="ctrl-btn" type="button" title="縮小">－</button>
+      <span id="zoom-label" class="zoom-label">100%</span>
+      <button id="zoom-in-btn" class="ctrl-btn" type="button" title="拡大">＋</button>
+      <button id="fit-width-btn" class="ctrl-btn" type="button">画面幅に広げる</button>
+      <button id="zoom-reset-btn" class="ctrl-btn" type="button">元の倍率</button>
+    </span>
   </div>
 
   <div id="content" class="page">読み込み中...</div>
