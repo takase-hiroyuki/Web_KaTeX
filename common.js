@@ -30,6 +30,15 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // ```graph ブロックを滑らかなインライン SVG に変換
+  function escapeXml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+
   function renderGraphBlock(lines) {
     const fns = [];
     let xMin = -5, xMax = 5, yMin = -5, yMax = 5;
