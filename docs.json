@@ -24,6 +24,12 @@
     "file": "docs/p140e_R10.md"
   },
   {
+    "id": "sample",
+    "title": "sample KaTeX + SVG + graph 全機能網羅サンプル",
+    "category": "",
+    "file": "docs/sample.md"
+  },
+  {
     "id": "217c_R19y",
     "title": "217c_R19y",
     "category": "微分積分",
