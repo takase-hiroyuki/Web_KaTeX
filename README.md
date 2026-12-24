@@ -2,6 +2,10 @@
 
 ローカルに大規模なTeX環境（TeX Live等）を置かず、GitHub（GitHub Pages）上の **KaTeX + JSON** で数式・図形を表示し、そのままブラウザから **A4プリントとして印刷・PDF出力** できるようにするためのプロジェクトです。
 
+## 公開URL（GitHub Pages）
+
+- [https://takase-hiroyuki.github.io/Web_KaTeX/](https://takase-hiroyuki.github.io/Web_KaTeX/)
+
 ## 目的・方針
 
 - **数式表示**: KaTeX を使用してブラウザ上で高速にレンダリング
@@ -37,3 +41,4 @@ Web_KaTeX/
     │       └── KaTeX_*.woff2
     └── three/
         └── three.min.js
+```
